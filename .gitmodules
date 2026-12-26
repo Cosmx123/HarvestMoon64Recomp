@@ -7,7 +7,7 @@
 	branch = color-interp
 [submodule "lib/RecompFrontend"]
 	path = lib/RecompFrontend
-	url = https://github.com/Smash64Recomp/RecompFrontend
+	url = https://github.com/Cosmx123/RecompFrontend
 [submodule "HarvestMoon64RecompSyms"]
 	path = HarvestMoon64RecompSyms
 	url = https://github.com/HarvestMoon64Recomp/HarvestMoon64RecompSyms

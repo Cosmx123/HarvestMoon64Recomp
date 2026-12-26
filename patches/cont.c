@@ -2,6 +2,8 @@
 #include "common.h"
 #include "system/controller.h"
 #include "mainproc.h"
+#include "system/entity.h"
+#include "game/animals.h"
 
 extern u16 buttonRepeatRate;
 extern u16 buttonRepeatModeTriggerDelayFrames;
@@ -111,4 +113,9 @@ RECOMP_PATCH void readControllerData(void) {
         gGold += 100;
     }
     p2Previous = p2Now;
+    // Player 2 moves the dog
+    if (dogInfo.flags & DOG_ENTITY_LOADED) {
+        entities[dogInfo.entityIndex].coordinates.x += contData[1].stick_x / 40.0f;
+        entities[dogInfo.entityIndex].coordinates.z -= contData[1].stick_y / 40.0f;
+    }
 }
