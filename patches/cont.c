@@ -5,6 +5,7 @@
 
 extern u16 buttonRepeatRate;
 extern u16 buttonRepeatModeTriggerDelayFrames;
+extern u32 gGold;
 
 extern OSMesgQueue nuSiMesgQ;
 extern OSContPad nuContData[NU_CONT_MAXCONTROLLERS];
@@ -103,4 +104,11 @@ RECOMP_PATCH void readControllerData(void) {
     gControllers[0].analogStick.rawY = controllers[0].analogStick.rawY;
     gControllers[0].analogStick.direction = controllers[0].analogStick.direction;
     gControllers[0].analogStick.magnitude = controllers[0].analogStick.magnitude;
+    // Player 2 test: pressing A gives 100G
+    static u16 p2Previous = 0;
+    u16 p2Now = contData[1].button;
+    if (p2Now & ~p2Previous & BUTTON_A) {
+        gGold += 100;
+    }
+    p2Previous = p2Now;
 }
